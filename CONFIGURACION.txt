@@ -1,0 +1,28 @@
+VT PLASTICS – REGISTRO DE PRODUCCIÓN
+
+ESTRUCTURA IDENTIFICADA EN LA CAPTURA
+A Marca temporal
+B FECHA DE PRODUCCION
+C LOTE
+D TIPO
+E MATERIAL
+F LINEA
+G Cantidad Kg
+H Evidencia de Saco
+I LOTE (segunda columna con el mismo encabezado)
+
+ANTES DE USAR
+1) Confirma el nombre exacto de la pestaña inferior. El código usa Form_Responses, pero la captura no muestra la pestaña inferior; solo muestra una etiqueta de tabla.
+2) Abre script.google.com con la cuenta que tiene acceso de edición a la hoja y crea un proyecto.
+3) Copia apps-script/Code.gs al editor. Ajusta SHEET_NAME al nombre exacto de la pestaña.
+4) Ejecuta doGet una vez desde el editor para autorizar los permisos solicitados de Sheets y Drive.
+5) Implementar > Nueva implementación > Aplicación web. Ejecutar como: tu cuenta. Quién tiene acceso: según la política de tu organización; para operadores sin cuenta autorizada puede requerir acceso amplio. Copia la URL terminada en /exec.
+6) Pega esa URL en app.js, en APPS_SCRIPT_URL.
+7) Publica el contenido de esta carpeta en un hosting HTTPS (por ejemplo, Firebase Hosting o GitHub Pages). Una PWA requiere HTTPS (localhost sirve para pruebas).
+8) Abre la URL pública desde Chrome Android > menú > Instalar aplicación.
+
+NOTAS IMPORTANTES
+- La app envía los datos a la hoja y guarda la URL de la fotografía en la columna H. Las fotografías se guardan en Drive.
+- La columna I se llena con el mismo lote porque así aparece en la captura. Si esa columna tiene otro uso o es calculada, cambia el arreglo appendRow antes de producción.
+- El envío usa fetch no-cors: el navegador no permite leer la respuesta de Apps Script. La interfaz avisa que la solicitud fue enviada, pero se debe verificar la fila en Sheets durante la prueba inicial.
+- El APK no está incluido: para un APK Android real primero se necesita publicar la PWA bajo un dominio HTTPS estable y compilar un wrapper Android (TWA/Bubblewrap o Android Studio). Este paquete incluye el código fuente PWA y backend, no un APK firmado.
